@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fafafa; color: #333; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background: #2c3e50; color: white; }
+    input, button { margin: 5px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h2> JSON-Based Book Management</h2>
+  <div>
+    <input id="title" placeholder="Title"> 
+    <input id="author" placeholder="Author">
+    <input id="year" placeholder="Year" type="number">
+    <input id="genre" placeholder="Genre">
+    <button onclick="addBook()">Add / Update</button>
+  </div>
+  <table id="bookTable">
+    <tr><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Action</th></tr>
+  </table>
+
+  <script>
+    let books = [
+      { title: "Web Design 101", author: "Jane Doe", year: 2023, genre: "Technology" },
+      { title: "JSON Simplified", author: "John Smith", year: 2022, genre: "Programming" }
+    ];
+    function displayBooks() {
+      const table = document.getElementById("bookTable");
+      table.innerHTML = "<tr><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Action</th></tr>";
+      books.forEach((b, i) => {
+        table.innerHTML += `<tr><td>${b.title}</td><td>${b.author}</td><td>${b.year}</td><td>${b.genre}</td>
+        <td><button onclick='removeBook(${i})'>Delete</button></td></tr>`;
+      });
+    }
+    function addBook() {
+      const title = document.getElementById("title").value.trim();
+      const author = document.getElementById("author").value.trim();
+      const year = parseInt(document.getElementById("year").value);
+      const genre = document.getElementById("genre").value.trim();
+      if (!title || !author || !genre || isNaN(year)) { alert("Please fill all fields correctly."); return; }
+      const existing = books.findIndex(b => b.title === title);
+      if (existing > -1) books[existing] = { title, author, year, genre };
+      else books.push({ title, author, year, genre });
+      displayBooks();
+    }
+    function removeBook(i) { books.splice(i, 1); displayBooks(); }
+    displayBooks();
+  </script>
+</body>
+</html>
